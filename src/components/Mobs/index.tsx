@@ -4,6 +4,7 @@ import {MobPlacement, mobs, MobScene} from '../../data/mobs';
 import {PUPPET_GROUND, puppets} from '../../data/puppets';
 import {FigureTag} from '../FigureTag';
 import {Puppet} from '../Puppet';
+import {Stage} from '../Stage';
 
 const BLAZE_FRAMES = 24;
 const FAN_PREFIX = 'fan-';
@@ -35,7 +36,8 @@ const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number})
   const src = `/assets/mobs/${name}.webp`;
 
   return (
-    <Box
+    <Stage
+      isLazy
       position={'absolute'}
       left={`calc(50% + ${x - rig.width * scale / 2} * var(--unit))`}
       top={`calc(${y - (rig.height - PUPPET_GROUND) * scale} * var(--unit))`}
@@ -67,7 +69,7 @@ const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number})
           lineHeight={{base: '16px', xl: '20px'}}
         />
       )}
-    </Box>
+    </Stage>
   );
 };
 

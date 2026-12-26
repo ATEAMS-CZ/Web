@@ -1,4 +1,4 @@
-import {Box, List} from '@chakra-ui/react';
+import {List} from '@chakra-ui/react';
 import React from 'react';
 import {servers} from '../../data/servers';
 import {retina} from '../../utils/retina';
@@ -8,9 +8,10 @@ import {Mobs} from '../Mobs';
 import {SceneGlow} from '../SceneGlow';
 import {SectionTitle} from '../SectionTitle';
 import {Server} from '../Server';
+import {Stage} from '../Stage';
 
 export const Servers = () => (
-  <Box
+  <Stage
     as={'section'}
     position={'relative'}
     zIndex={2}
@@ -54,5 +55,5 @@ export const Servers = () => (
     <List>
       {servers.map((server, index) => <Server key={server.name} index={index} {...server} />)}
     </List>
-  </Box>
+  </Stage>
 );

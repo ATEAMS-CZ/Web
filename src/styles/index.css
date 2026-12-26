@@ -17,6 +17,17 @@ html {
     }
 }
 
+[data-paused] *,
+[data-paused] *::before {
+    animation-play-state: paused !important;
+}
+
+[data-pending],
+[data-pending] *,
+[data-pending] *::before {
+    background-image: none !important;
+}
+
 body {
     background: #1a0709;
 }

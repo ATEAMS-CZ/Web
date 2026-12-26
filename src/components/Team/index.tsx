@@ -6,10 +6,11 @@ import {LavaDrips} from '../LavaDrips';
 import {LavaFalls} from '../LavaFalls';
 import {SceneGlow} from '../SceneGlow';
 import {SectionTitle} from '../SectionTitle';
+import {Stage} from '../Stage';
 import {Teammate, TEAMMATE_WIDTH} from '../Teammate';
 
 export const Team = () => (
-  <Box as={'section'} layerStyle={'netherrack'} overflow={'hidden'}>
+  <Stage as={'section'} isLazy layerStyle={'netherrack'} overflow={'hidden'}>
     <SectionTitle
       id={'tym'}
       title={'Tým stojící za ATEAMS'}
@@ -42,5 +43,5 @@ export const Team = () => (
       </Box>
       {team.map((member, index) => <Teammate key={member.key} member={member} index={index} offset={(index - (team.length - 1) / 2) * TEAMMATE_WIDTH} />)}
     </List>
-  </Box>
+  </Stage>
 );

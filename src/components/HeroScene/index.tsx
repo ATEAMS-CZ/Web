@@ -7,6 +7,7 @@ import {FigureTag} from '../FigureTag';
 import {LavaFalls} from '../LavaFalls';
 import {Particles} from '../Particles';
 import {SceneGlow} from '../SceneGlow';
+import {Stage} from '../Stage';
 
 const MAX_TAG = {base: 12, md: 18};
 const MIN_TAG = {base: 9, md: 11};
@@ -20,7 +21,7 @@ const portalArea = {
 };
 
 export const HeroScene = () => (
-  <Box position={'absolute'} inset={0} overflow={'hidden'} aria-hidden sx={{containerType: 'size'}}>
+  <Stage position={'absolute'} inset={0} overflow={'hidden'} aria-hidden sx={{containerType: 'size'}}>
     <Box
       position={'absolute'}
       top={{base: 0, md: 'auto'}}
@@ -62,5 +63,5 @@ export const HeroScene = () => (
         />
       ))}
     </Box>
-  </Box>
+  </Stage>
 );

@@ -12,6 +12,7 @@ import {LavaLake} from '../LavaLake';
 import {Mobs} from '../Mobs';
 import {Particles} from '../Particles';
 import {SceneGlow} from '../SceneGlow';
+import {Stage} from '../Stage';
 import {StriderTaxi} from '../StriderTaxi';
 
 const signs: FooterSignProps[] = [
@@ -21,7 +22,7 @@ const signs: FooterSignProps[] = [
 ];
 
 export const Footer = () => (
-  <Box as={'footer'} layerStyle={'netherrack'} overflow={'hidden'}>
+  <Stage as={'footer'} isLazy layerStyle={'netherrack'} overflow={'hidden'}>
     <Box
       position={'relative'}
       height={{base: '195px', md: '336px'}}
@@ -71,5 +72,5 @@ export const Footer = () => (
         Maintained by <Link href={MAINTAINER_URL} isExternal textDecoration={'underline'}>Vladimír Urík</Link>
       </Text>
     </Flex>
-  </Box>
+  </Stage>
 );
