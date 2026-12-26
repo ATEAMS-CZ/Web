@@ -19,6 +19,7 @@ export const Header = () => {
 
   return (
     <Flex
+      as={'header'}
       background={'linear-gradient(#05111500, #040e10), url(assets/img/bg.webp) no-repeat top center / cover'}
       width={'100%'}
       minHeight={'100vh'}
@@ -30,7 +31,7 @@ export const Header = () => {
         md: 'row',
       }}>
         <Box>
-          <Heading fontSize={'5xl'} textAlign={{
+          <Heading as={'h1'} fontSize={'5xl'} textAlign={{
             base: 'center',
             md: 'left',
           }}>ATEAMS</Heading>
@@ -44,11 +45,11 @@ export const Header = () => {
                         sdílet své výtvory a zažít mnohdy srandu u hraní různých her.
           </Text>
 
-          <Flex gap={8} marginTop={6} justifyContent={{
+          <Flex columnGap={8} rowGap={4} flexWrap={'wrap'} marginTop={6} justifyContent={{
             base: 'center',
             md: 'flex-start',
           }}>
-            <Button colorScheme={'red'} as={'a'} href={'https://discord.com/invite/9QkwCR2'} leftIcon={<FontAwesomeIcon icon={faDiscord} />}>
+            <Button colorScheme={'red'} as={'a'} href={'https://discord.com/invite/9QkwCR2'} target={'_blank'} rel={'noopener noreferrer'} leftIcon={<FontAwesomeIcon icon={faDiscord} />}>
                             Discord
             </Button>
 

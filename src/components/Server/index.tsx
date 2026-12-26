@@ -14,7 +14,7 @@ export const Server = ({imgKey, name, website}: ServerProps) => {
     <Fade direction={'up'} triggerOnce={true}>
       <Link href={website} isExternal transition={'all 0.2s'} _hover={{
         transform: 'scale(1.1)',
-      }} display={'block'}>
+      }} display={'block'} textAlign={'center'}>
         <Image
           src={'/assets/servers/' + imgKey + '/logo.webp'}
           height={'128px'}
@@ -22,11 +22,9 @@ export const Server = ({imgKey, name, website}: ServerProps) => {
           rounded={'md'}
           margin={'0 auto 0.5rem'}
           loading={'lazy'}
-          alt={name +' logo'}
+          alt={''}
         />
-        <Link href={website} isExternal>
-          {name}
-        </Link>
+        {name}
       </Link>
     </Fade>
   );

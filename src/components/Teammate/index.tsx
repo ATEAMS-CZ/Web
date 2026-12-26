@@ -1,4 +1,4 @@
-import {Avatar, Link, Text} from '@chakra-ui/react';
+import {Avatar, Box, Link, Text} from '@chakra-ui/react';
 import useSWR from 'swr';
 import {getData} from '../../services';
 import {DiscordUser} from '../../interfaces/DiscordUser';
@@ -9,25 +9,38 @@ import {Fade} from 'react-awesome-reveal';
 
 interface TeammateProps {
     id: string;
+    /** Shown until the API responds, or when it is unavailable. */
+    name: string;
     rank: Rank;
-    link: string;
+    link?: string;
 }
 
-export const Teammate = ({id, rank, link}: TeammateProps) => {
+export const Teammate = ({id, name, rank, link}: TeammateProps) => {
   const {data} = useSWR<DiscordUser>('/user/'+ id, getData);
+  const displayName = data?.name || name;
+
+  const content = (
+    <>
+      <Avatar name={displayName} src={data?.avatar} size={'2xl'} />
+      <Text fontSize={'md'} marginTop={4} marginBottom={2}>{displayName}</Text>
+      <Text as={'span'} backgroundColor={rank} color={rank === Rank.HELPER ? 'dark.700' : 'white'} paddingX={3} fontSize={'sm'} rounded={'md'} paddingY={1} textTransform={'capitalize'}>
+        {getRankName(rank)}
+      </Text>
+    </>
+  );
 
   return (
     <Fade direction={'up'} triggerOnce={true}>
-      <Link href={link} transition={'all 0.2s'} _hover={{
-        textDecoration: 'none',
-        transform: 'scale(1.1)',
-      }} display={'block'}>
-        <Avatar name={data?.name} src={data?.avatar} size={'2xl'} />
-        <Text fontSize={'md'} marginTop={4} marginBottom={2}>{data?.name || 'Loading...'}</Text>
-        <Text as={'span'} backgroundColor={rank} color={'white'} paddingX={3} fontSize={'sm'} rounded={'md'} paddingY={1} textTransform={'capitalize'}>
-          {getRankName(rank)}
-        </Text>
-      </Link>
+      {link ? (
+        <Link href={link} isExternal transition={'all 0.2s'} _hover={{
+          textDecoration: 'none',
+          transform: 'scale(1.1)',
+        }} display={'block'}>
+          {content}
+        </Link>
+      ) : (
+        <Box>{content}</Box>
+      )}
     </Fade>
   );
 };

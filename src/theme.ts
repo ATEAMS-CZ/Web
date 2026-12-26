@@ -57,7 +57,7 @@ export const theme = extendTheme({
         outline: (props: StyleFunctionProps) => ({
           border: '2px solid',
           borderColor: props.colorScheme === 'red' ? 'brand.100' : null,
-          color: props.colorScheme === 'red' ? 'brand.100' : null,
+          color: props.colorScheme === 'red' ? 'brand.50' : null,
 
           _hover: hoverOutlineButton(props),
           _active: hoverOutlineButton(props),

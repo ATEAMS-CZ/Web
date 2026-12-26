@@ -11,7 +11,7 @@ interface SectionProps {
 
 export const Section = ({title, subtitle, children, id}: SectionProps) => {
   return (
-    <Box margin={'0 auto'} padding={6} width={'100%'} maxWidth={'1200px'} id={id}>
+    <Box as={'section'} margin={'0 auto'} padding={6} width={'100%'} maxWidth={'1200px'} id={id}>
       <Box width={'100%'} textAlign={'center'}>
         <Fade direction={'up'} triggerOnce={true}>
           <Heading fontWeight={'semibold'}>{title}</Heading>
