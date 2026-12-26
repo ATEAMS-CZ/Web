@@ -18,14 +18,14 @@ html {
 }
 
 body {
-    background: #040e10;
+    background: #1a0709;
 }
 
 ::-webkit-scrollbar {
     width: 10px;
 }
 ::-webkit-scrollbar-track {
-    background: #050e10;
+    background: #100405;
 }
 ::-webkit-scrollbar-thumb {
     background: #da3949;

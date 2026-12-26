@@ -1,46 +1,115 @@
-import {Avatar, Box, Link, Text} from '@chakra-ui/react';
-import useSWR from 'swr';
-import {getData} from '../../services';
-import {DiscordUser} from '../../interfaces/DiscordUser';
-import {Rank} from '../../enums/Rank';
-import {getRankName} from '../../utils/rank';
+import {Box, keyframes, Link, ListItem} from '@chakra-ui/react';
 import React from 'react';
-import {Fade} from 'react-awesome-reveal';
+import {PUPPET_GROUND, puppets} from '../../data/puppets';
+import {TeamMember} from '../../data/team';
+import {useWave} from '../../hooks/useWave';
+import {Dog} from '../Dog';
+import {NameTag} from '../NameTag';
+import {Puppet} from '../Puppet';
+
+export const TEAMMATE_WIDTH = 136;
+
+const IDLE_ENERGY = 0.5;
+const FRAME_WIDTH = 208;
+const FRAME_HEIGHT = 216;
+const FRAMES_PER_ROW = 30;
+const ROW_WIDTH = FRAME_WIDTH * FRAMES_PER_ROW;
+
+const wave = keyframes`
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: -${ROW_WIDTH}px 0;
+  }
+  50.001% {
+    background-position: 0 -${FRAME_HEIGHT}px;
+  }
+  100% {
+    background-position: -${ROW_WIDTH}px -${FRAME_HEIGHT}px;
+  }
+`;
 
 interface TeammateProps {
-    id: string;
-    /** Shown until the API responds, or when it is unavailable. */
-    name: string;
-    rank: Rank;
-    link?: string;
+  member: TeamMember;
+  index: number;
+  offset: number;
 }
 
-export const Teammate = ({id, name, rank, link}: TeammateProps) => {
-  const {data} = useSWR<DiscordUser>('/user/'+ id, getData);
-  const displayName = data?.name || name;
+export const Teammate = ({member, index, offset}: TeammateProps) => {
+  const {key, name, rank, link, hasDog} = member;
+  const assets = `/assets/team/${key}`;
+  const {isWaving, start, stop, finishLoop} = useWave(`${assets}/wave.webp`);
 
   const content = (
     <>
-      <Avatar name={displayName} src={data?.avatar} size={'2xl'} />
-      <Text fontSize={'md'} marginTop={4} marginBottom={2}>{displayName}</Text>
-      <Text as={'span'} backgroundColor={rank} color={rank === Rank.HELPER ? 'dark.700' : 'white'} paddingX={3} fontSize={'sm'} rounded={'md'} paddingY={1} textTransform={'capitalize'}>
-        {getRankName(rank)}
-      </Text>
+      <NameTag name={name} rank={rank} position={'relative'} zIndex={1} />
+      <Box
+        position={'relative'}
+        height={{base: '164px', xl: '188px'}}
+        filter={{base: 'brightness(1.3)', xl: 'none'}}
+        background={{base: 'radial-gradient(50% 50%, rgba(0, 0, 0, .65), transparent) 50% 100% / 110px 16px no-repeat', xl: 'none'}}
+      >
+        <Puppet
+          src={`${assets}/idle.webp`}
+          rig={puppets[key]}
+          energy={IDLE_ENERGY}
+          offset={index}
+          position={'absolute'}
+          bottom={`-${PUPPET_GROUND}px`}
+          left={'50%'}
+          width={`${FRAME_WIDTH}px`}
+          height={`${FRAME_HEIGHT}px`}
+          marginLeft={`-${FRAME_WIDTH / 2}px`}
+          transform={{base: 'scale(.9)', xl: 'none'}}
+          transformOrigin={'50% 100%'}
+          pointerEvents={'none'}
+          visibility={isWaving ? 'hidden' : undefined}
+        />
+        {isWaving && (
+          <Box
+            position={'absolute'}
+            bottom={'-16px'}
+            left={'50%'}
+            width={`${FRAME_WIDTH}px`}
+            height={`${FRAME_HEIGHT}px`}
+            marginLeft={`-${FRAME_WIDTH / 2}px`}
+            pointerEvents={'none'}
+            backgroundImage={`url(${assets}/wave.webp)`}
+            backgroundSize={`${ROW_WIDTH}px ${FRAME_HEIGHT * 2}px`}
+            animation={`${wave} 2s steps(${FRAMES_PER_ROW}) infinite`}
+            onAnimationIteration={finishLoop}
+          />
+        )}
+      </Box>
     </>
   );
 
   return (
-    <Fade direction={'up'} triggerOnce={true}>
+    <ListItem
+      position={{base: 'relative', xl: 'absolute'}}
+      zIndex={isWaving ? 1 : undefined}
+      bottom={{xl: '17px'}}
+      left={{xl: `calc(50% + ${offset}px)`}}
+      width={{xl: `${TEAMMATE_WIDTH}px`}}
+      marginLeft={{xl: `-${TEAMMATE_WIDTH / 2}px`}}
+      onMouseEnter={start}
+      onMouseLeave={stop}
+      onFocus={start}
+      onBlur={stop}
+    >
       {link ? (
-        <Link href={link} isExternal transition={'all 0.2s'} _hover={{
-          textDecoration: 'none',
-          transform: 'scale(1.1)',
-        }} display={'block'}>
-          {content}
-        </Link>
-      ) : (
-        <Box>{content}</Box>
+        <Link href={link} isExternal role={'group'} display={'block'} _hover={{textDecoration: 'none'}}>{content}</Link>
+      ) : content}
+      {hasDog && (
+        <Dog
+          zIndex={1}
+          bottom={'-15px'}
+          left={'calc(50% + 12px)'}
+          transform={{base: 'scale(.9)', xl: 'none'}}
+          filter={{base: 'brightness(1.3)', xl: 'none'}}
+        />
       )}
-    </Fade>
+    </ListItem>
   );
 };

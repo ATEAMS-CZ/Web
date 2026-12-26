@@ -1,0 +1,82 @@
+import {Box, BoxProps, keyframes} from '@chakra-ui/react';
+import React from 'react';
+import {MobPlacement, mobs, MobScene} from '../../data/mobs';
+import {PUPPET_GROUND, puppets} from '../../data/puppets';
+import {FigureTag} from '../FigureTag';
+import {Puppet} from '../Puppet';
+
+const BLAZE_FRAMES = 24;
+const FAN_PREFIX = 'fan-';
+const FLYING_MOBS = ['ghast', 'blaze'];
+
+const float = keyframes`
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(6%);
+  }
+`;
+
+const breathe = keyframes`
+  to {
+    transform: scaleY(1.03);
+  }
+`;
+
+const spin = keyframes`
+  to {
+    background-position-x: ${BLAZE_FRAMES / (BLAZE_FRAMES - 1) * 100}%;
+  }
+`;
+
+const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number}) => {
+  const rig = puppets[name];
+  const src = `/assets/mobs/${name}.webp`;
+
+  return (
+    <Box
+      position={'absolute'}
+      left={`calc(50% + ${x - rig.width * scale / 2} * var(--unit))`}
+      top={`calc(${y - (rig.height - PUPPET_GROUND) * scale} * var(--unit))`}
+      width={`calc(${rig.width * scale} * var(--unit))`}
+      height={`calc(${rig.height * scale} * var(--unit))`}
+      transform={flip ? 'scaleX(-1)' : undefined}
+    >
+      <Box
+        height={'100%'}
+        transformOrigin={'50% 100%'}
+        animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${offset * 0.7}s infinite alternate`}
+      >
+        {name === 'blaze' ? (
+          <Box
+            height={'100%'}
+            backgroundImage={`url(${src})`}
+            backgroundSize={`${BLAZE_FRAMES * 100}% 100%`}
+            animation={`${spin} 1.2s steps(${BLAZE_FRAMES}) infinite`}
+          />
+        ) : (
+          <Puppet src={src} rig={rig} height={'100%'} offset={offset} />
+        )}
+      </Box>
+      {name.startsWith(FAN_PREFIX) && (
+        <FigureTag
+          memberKey={name.slice(FAN_PREFIX.length)}
+          top={'calc(4 * var(--unit))'}
+          fontSize={{base: '12px', xl: '15px'}}
+          lineHeight={{base: '16px', xl: '20px'}}
+        />
+      )}
+    </Box>
+  );
+};
+
+interface MobsProps extends BoxProps {
+  scene: MobScene;
+}
+
+export const Mobs = ({scene, ...props}: MobsProps) => (
+  <Box position={'absolute'} inset={0} pointerEvents={'none'} aria-hidden {...props}>
+    {mobs[scene].map((mob, index) => <Mob key={`${mob.name}-${mob.x}`} offset={index} {...mob} />)}
+  </Box>
+);
