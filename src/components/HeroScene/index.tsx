@@ -2,8 +2,8 @@ import {Box} from '@chakra-ui/react';
 import React from 'react';
 import {EMBER_COLORS, PORTAL_COLORS} from '../../constants/particles';
 import {heroFigures} from '../../data/hero';
-import {retina} from '../../utils/retina';
 import {FigureTag} from '../FigureTag';
+import {HeroImage} from '../HeroImage';
 import {LavaFalls} from '../LavaFalls';
 import {Particles} from '../Particles';
 import {SceneGlow} from '../SceneGlow';
@@ -29,10 +29,9 @@ export const HeroScene = () => (
       left={{base: '60%', md: '50%'}}
       width={{base: '846px', md: 'max(100cqw, 169.23cqh)'}}
       transform={{base: 'translateX(-60%)', md: 'translateX(-50%)'}}
-      backgroundImage={{base: 'url(/assets/scenes/hero-mobile.webp)', md: retina('/assets/scenes/hero')}}
-      backgroundSize={'100% 100%'}
       sx={{aspectRatio: '2200 / 1300'}}
     >
+      <HeroImage />
       <LavaFalls scene={'hero'} />
       <SceneGlow scene={'scenes/hero'} backgroundSize={'100% 100%'} />
       <Box

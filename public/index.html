@@ -19,16 +19,83 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#100405">
 
-    <link rel="preload" as="image" type="image/webp" href="/assets/scenes/hero-mobile.webp" media="(max-width: 47.99em)" fetchpriority="high">
-    <link rel="preload" as="image" type="image/webp" href="/assets/scenes/hero.webp" imagesrcset="/assets/scenes/hero.webp 1x, /assets/scenes/hero@2x.webp 2x" media="(min-width: 48em)" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Rubik:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Rubik:wght@400;600&display=swap" rel="stylesheet"></noscript>
 
     <title>ATEAMS | Discord komunita admin-týmů Minecraft serverů</title>
+
+    <style>
+      :root {
+        --hero-preview: url(data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASocABEAPtFUokuoJKMhsAgBABoJZgCdMtDlvBiUA9QkqmWOmf0jrxAS9eVIYAD+9CZy4+HZ/dBakb45X+e1MeNOt763sXbJg/1YwAP/9oPeaA0TBi/udT9+DGUJ4prNuDxhxcTwPO3IR0wu7jEgda4bxaaaYeSg8DHghgSqdCZGju3HNO7Q9vqkL/MKGLawzEm/w1QKzoEBrieP5hYZIni/lAa6sJ2HC1zXy7yQbEYPBoTZe0iIK1DAAAA=);
+        --page: max(clamp(18px, 5vw, 72px), calc(50vw - 576px));
+      }
+
+      body {
+        margin: 0;
+        background: #1a0709;
+      }
+
+      .hero-shell {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        background: #100405;
+      }
+
+      .hero-shell picture {
+        position: absolute;
+        top: 0;
+        left: 60%;
+        width: 846px;
+        aspect-ratio: 2200 / 1300;
+        transform: translateX(-60%);
+        background: var(--hero-preview) 0 0 / 100% 100%;
+      }
+
+      .hero-shell img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero-shell::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(16, 4, 5, 0) 190px, #100405 430px);
+      }
+
+      @media (min-width: 48em) {
+        .hero-shell picture {
+          top: auto;
+          bottom: 0;
+          left: 50%;
+          width: max(100vw, 169.23vh);
+          transform: translateX(-50%);
+        }
+
+        .hero-shell::after {
+          background:
+            linear-gradient(rgba(20, 5, 7, 0), #1a0709) 0 100% / 100% 340px no-repeat,
+            linear-gradient(rgba(12, 3, 4, .88), rgba(12, 3, 4, .7) 60px, rgba(12, 3, 4, 0) 170px),
+            linear-gradient(90deg, rgba(12, 3, 4, .9), rgba(12, 3, 4, .78) calc(var(--page) + 460px), rgba(12, 3, 4, 0) calc(var(--page) + 780px));
+        }
+      }
+    </style>
   </head>
   <body>
     <noscript>Pro zobrazení této stránky je potřeba povolit JavaScript.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <div class="hero-shell" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 47.99em)" type="image/avif" srcset="/assets/scenes/hero-mobile.avif">
+          <source media="(max-width: 47.99em)" srcset="/assets/scenes/hero-mobile.webp">
+          <source type="image/avif" srcset="/assets/scenes/hero-1600.avif 1600w, /assets/scenes/hero-2200.avif 2200w, /assets/scenes/hero-3300.avif 3300w, /assets/scenes/hero-4400.avif 4400w" sizes="max(100vw, 169.23vh)">
+          <img src="/assets/scenes/hero.webp" srcset="/assets/scenes/hero.webp 2200w, /assets/scenes/hero@2x.webp 4400w" sizes="max(100vw, 169.23vh)" alt="" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
   </body>
 </html>
