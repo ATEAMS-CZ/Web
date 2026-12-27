@@ -3,7 +3,7 @@ import React from 'react';
 import {floors, MobPlacement, mobs, MobScene} from '../../data/mobs';
 import {PUPPET_GROUND, puppets} from '../../data/puppets';
 import {FigureTag} from '../FigureTag';
-import {GhastTears} from '../GhastTears';
+import {FallingTears, SlidingTears} from '../GhastTears';
 import {Puppet} from '../Puppet';
 import {Stage} from '../Stage';
 
@@ -41,6 +41,9 @@ interface MobProps extends MobPlacement {
 const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
   const rig = puppets[name];
   const src = `/assets/mobs/${name}.webp`;
+  const height = rig.height * scale;
+  const floatDelay = offset * FLOAT_OFFSET;
+  const floor = (floors[scene].find((level) => level >= y) ?? y) - y + height - PUPPET_GROUND * scale;
 
   return (
     <Stage
@@ -49,13 +52,13 @@ const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
       left={`calc(50% + ${x - rig.width * scale / 2} * var(--unit))`}
       top={`calc(${y - (rig.height - PUPPET_GROUND) * scale} * var(--unit))`}
       width={`calc(${rig.width * scale} * var(--unit))`}
-      height={`calc(${rig.height * scale} * var(--unit))`}
+      height={`calc(${height} * var(--unit))`}
       transform={flip ? 'scaleX(-1)' : undefined}
     >
       <Box
         height={'100%'}
         transformOrigin={'50% 100%'}
-        animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${offset * FLOAT_OFFSET}s infinite alternate`}
+        animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${floatDelay}s infinite alternate`}
       >
         {name === 'blaze' ? (
           <Box
@@ -67,14 +70,9 @@ const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
         ) : (
           <Puppet src={src} rig={rig} height={'100%'} offset={offset} />
         )}
-        {name === 'ghast' && (
-          <GhastTears
-            height={rig.height * scale}
-            fall={(floors[scene].find((floor) => floor >= y) ?? y) - y - PUPPET_GROUND * scale}
-            offset={offset * FLOAT_OFFSET}
-          />
-        )}
+        {name === 'ghast' && <SlidingTears height={height} index={offset} floatDelay={floatDelay} />}
       </Box>
+      {name === 'ghast' && <FallingTears height={height} floor={floor} index={offset} floatDelay={floatDelay} />}
       {name.startsWith(FAN_PREFIX) && (
         <FigureTag
           memberKey={name.slice(FAN_PREFIX.length)}
