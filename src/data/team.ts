@@ -19,7 +19,7 @@ export const rankColors: Record<Rank, string> = {
 
 export const team: TeamMember[] = [
   {key: 'fjuro', name: 'Fjuro', rank: 'Manager'},
-  {key: 'gggedr', name: 'Vladimír Urik', rank: 'Web Master', link: MAINTAINER_URL, hasDog: true},
+  {key: 'gggedr', name: 'GGGEDR', rank: 'Web Master', link: MAINTAINER_URL, hasDog: true},
   {key: 'zortik', name: 'ZorTik', rank: 'Developer', link: 'https://laby.net/@ZorTik'},
   {key: 'cybooo', name: 'cybooo', rank: 'Developer', link: 'https://cybo.dev/'},
   {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},
