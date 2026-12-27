@@ -8,6 +8,7 @@
 ![Yarn](https://img.shields.io/badge/Yarn-4-2C8EBB?logo=yarn&logoColor=white)
 ![Blender](https://img.shields.io/badge/3D%20sc%C3%A9ny-Blender-E87D0D?logo=blender&logoColor=white)
 ![Textury](https://img.shields.io/badge/textury-Faithful%2032x-6aa84f)
+![Licence](https://img.shields.io/badge/licence-v%C5%A1echna%20pr%C3%A1va%20vyhrazena-lightgrey)
 
 [![Portál se znakem ATEAMS v Netheru a členové týmu](public/assets/img/og.jpg)](http://ateams.cz/)
 
@@ -37,7 +38,7 @@
 
 ## Co je ATEAMS
 
-Když vedete Minecraft server, řešíte podobné věci jako ostatní admini, jen o sobě často navzájem nevíte. ATEAMS je Discord server, kde se admin-týmy českých a slovenských serverů potkávají na jednom místě. Propojují své komunity, pomáhají si, sdílejí, co vytvořily, a hrají spolu hry.
+Když vedete Minecraft server, řešíte podobné věci jako ostatní admini, jen o sobě často navzájem nevíte. ATEAMS je Discord server, kde se admin-týmy českých a slovenských serverů potkávají na jednom místě. Propojují své komunity, pomáhají si, sdílejí, co vytvořily, a hrají spolu hry. Projekt začal v roce 2020.
 
 | | |
 | --- | --- |
@@ -257,7 +258,7 @@ Budeme rádi za každou opravu i vylepšení.
 
 ## Licence a autorství
 
-- **Kód:** repozitář zatím nemá zvolenou licenci. Pokud chcete kód použít jinde, nejdřív se nám ozvěte.
+- **Kód a design:** © 2020 - 2026 ATEAMS, všechna práva vyhrazena. Bez našeho písemného souhlasu je nesmíte kopírovat, upravovat, šířit ani použít jinde. Fork si můžete udělat jen kvůli pull requestu sem. Celé znění je v souboru [LICENSE](LICENSE), o souhlas si napište na [management@ateams.cz](mailto:management@ateams.cz).
 - **Textury bloků a mobů:** [Faithful 32x](https://faithfulpack.net/), [licence](https://faithfulpack.net/license) je také v [design/blender/FAITHFUL-LICENSE.txt](design/blender/FAITHFUL-LICENSE.txt). Odkaz na autory musí na webu zůstat.
 - **Skiny a loga:** patří členům týmu a jednotlivým serverům.
 

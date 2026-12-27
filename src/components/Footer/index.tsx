@@ -63,7 +63,7 @@ export const Footer = () => (
       textAlign={'center'}
       textShadow={'0 2px 0 #000'}
     >
-      <Text>© ATEAMS {new Date().getFullYear()}</Text>
+      <Text>© ATEAMS 2020 - {new Date().getFullYear()}</Text>
       <Text>Nejsme spojeni s Mojang AB</Text>
       <Text>
         Textury bloků a mobů: <Link href={TEXTURES_URL} isExternal textDecoration={'underline'}>Faithful 32x</Link> (<Link href={TEXTURES_LICENSE_URL} isExternal textDecoration={'underline'}>licence</Link>)
