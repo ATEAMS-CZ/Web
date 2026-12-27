@@ -27,7 +27,7 @@ export const Hero = () => (
       inset: 0,
       zIndex: 1,
       background: {
-        base: 'linear-gradient(rgba(16, 4, 5, 0) 190px, #100405 430px)',
+        base: 'linear-gradient(rgba(12, 3, 4, .8), rgba(12, 3, 4, .6) 56px, rgba(12, 3, 4, 0) 130px), linear-gradient(rgba(16, 4, 5, 0) 190px, #100405 430px)',
         md: 'linear-gradient(rgba(12, 3, 4, .88), rgba(12, 3, 4, .7) 60px, rgba(12, 3, 4, 0) 170px), linear-gradient(90deg, rgba(12, 3, 4, .9), rgba(12, 3, 4, .78) calc(var(--chakra-space-page) + 460px), rgba(12, 3, 4, 0) calc(var(--chakra-space-page) + 780px))',
       },
     }}
@@ -53,7 +53,6 @@ export const Hero = () => (
       paddingX={'page'}
       paddingTop={{base: 4, md: 6}}
       paddingBottom={{base: 2, md: 0}}
-      background={{base: 'nether.800', md: 'none'}}
     >
       <Image src={'/assets/img/mark.webp'} alt={'ATEAMS'} width={'39px'} height={'40px'} />
       <Flex flexWrap={'wrap'} columnGap={{base: 5, md: 7}}>
