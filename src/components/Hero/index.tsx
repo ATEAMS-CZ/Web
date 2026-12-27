@@ -2,13 +2,13 @@ import {Box, Button, Flex, Heading, Image, Link, Text} from '@chakra-ui/react';
 import {faDiscord} from '@fortawesome/free-brands-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import React from 'react';
-import {ADD_SERVER_URL, DISCORD_URL} from '../../constants/links';
+import {DISCORD_URL} from '../../constants/links';
+import {AddServerButton} from '../AddServerButton';
 import {HeroScene} from '../HeroScene';
 
 const navigation = [
   {label: 'Servery', href: '#servery'},
   {label: 'Tým', href: '#tym'},
-  {label: 'Přidat server', href: ADD_SERVER_URL, isExternal: true},
 ];
 
 export const Hero = () => (
@@ -54,11 +54,12 @@ export const Hero = () => (
     >
       <Image src={'/assets/img/mark.webp'} alt={'ATEAMS'} width={'39px'} height={'40px'} />
       <Flex flexWrap={'wrap'} columnGap={{base: 5, md: 7}}>
-        {navigation.map(({label, ...link}) => (
-          <Link key={label} {...link} display={'inline-flex'} alignItems={'center'} minHeight={'44px'} fontWeight={600}>
+        {navigation.map(({label, href}) => (
+          <Link key={label} href={href} display={'inline-flex'} alignItems={'center'} minHeight={'44px'} fontWeight={600}>
             {label}
           </Link>
         ))}
+        <AddServerButton />
       </Flex>
     </Flex>
 
