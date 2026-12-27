@@ -22,7 +22,7 @@ export const team: TeamMember[] = [
   {key: 'gggedr', name: 'Vladimír Urik', rank: 'Web Master', link: MAINTAINER_URL, hasDog: true},
   {key: 'zortik', name: 'zortik_official', rank: 'Developer', link: 'https://laby.net/@ZorTik'},
   {key: 'cybooo', name: 'cybooo', rank: 'Developer', link: 'https://cybo.dev/'},
-  {key: 'onlyari', name: '_onlyari_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},
+  {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},
   {key: 'ajskjuu', name: 'ajskjuu', rank: 'Helper', link: 'https://laby.net/@iSquu'},
   {key: 'mirayi', name: 'Mirayi_', rank: 'Helper', link: 'https://laby.net/@Mirayi_'},
   {key: 'kolegadragan', name: 'kolegadragan', rank: 'Helper', link: 'https://github.com/VaclavKlima'},
