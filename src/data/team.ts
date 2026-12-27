@@ -18,12 +18,12 @@ export const rankColors: Record<Rank, string> = {
 };
 
 export const team: TeamMember[] = [
-  {key: 'fjuro', name: 'fjuro', rank: 'Manager'},
+  {key: 'fjuro', name: 'Fjuro', rank: 'Manager'},
   {key: 'gggedr', name: 'Vladimír Urik', rank: 'Web Master', link: MAINTAINER_URL, hasDog: true},
-  {key: 'zortik', name: 'zortik_official', rank: 'Developer', link: 'https://laby.net/@ZorTik'},
+  {key: 'zortik', name: 'ZorTik', rank: 'Developer', link: 'https://laby.net/@ZorTik'},
   {key: 'cybooo', name: 'cybooo', rank: 'Developer', link: 'https://cybo.dev/'},
   {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},
-  {key: 'ajskjuu', name: 'ajskjuu', rank: 'Helper', link: 'https://laby.net/@iSquu'},
+  {key: 'ajskjuu', name: 'iSquu', rank: 'Helper', link: 'https://laby.net/@iSquu'},
   {key: 'mirayi', name: 'Mirayi_', rank: 'Helper', link: 'https://laby.net/@Mirayi_'},
   {key: 'kolegadragan', name: 'kolegadragan', rank: 'Helper', link: 'https://github.com/VaclavKlima'},
   {key: 'cocowolffy', name: 'CocoWolffy', rank: 'Helper', link: 'https://laby.net/@CocoWolffy'},
