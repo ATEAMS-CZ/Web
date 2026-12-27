@@ -104,6 +104,29 @@
         background: linear-gradient(rgba(20, 3, 3, 0) 50%, rgba(20, 3, 3, .72) 72%, rgba(20, 3, 3, .86));
       }
 
+      .tag {
+        position: absolute;
+        top: 42.6%;
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font: 800 max(15px, calc(var(--width) * .0115)) / 1.34 'Baloo 2', 'Rubik', sans-serif;
+        letter-spacing: -.02em;
+        transform: translate(-50%, -100%);
+        white-space: nowrap;
+      }
+
+      .tag span {
+        padding: 0 5px;
+        background: rgba(0, 0, 0, .48);
+      }
+
+      .tag span:empty {
+        display: none;
+      }
+
       .logo {
         position: absolute;
         top: 24px;
@@ -239,6 +262,9 @@
       </div>
       <div class="tint"></div>
       <div class="shade"></div>
+      <div class="scene">
+        <div class="tag"><span class="rank"></span><span class="nick"></span></div>
+      </div>
     </div>
 
     <main>
@@ -250,22 +276,31 @@
     <a class="logo" href="/"><img src="/assets/img/mark.webp" alt="ATEAMS" width="39" height="40"></a>
 
     <script>
-      const members = {
-        fjuro: 'Fjuro',
-        gggedr: 'Vladimír Urik',
-        zortik: 'ZorTik',
-        cybooo: 'cybooo',
-        onlyari: '_OnlyAri_',
-        ajskjuu: 'iSquu',
-        mirayi: 'Mirayi_',
-        kolegadragan: 'KolegaDragan',
-        cocowolffy: 'CocoWolffy',
+      const ranks = {
+        'Manager': '#ff9aa0',
+        'Web Master': '#ff9fd2',
+        'Developer': '#c9b8ff',
+        'Helper': '#ffd257',
       };
-      const keys = Object.keys(members);
-      const key = keys[Math.floor(Math.random() * keys.length)];
+      const members = [
+        {key: 'fjuro', name: 'Fjuro', rank: 'Manager'},
+        {key: 'gggedr', name: 'Vladimír Urik', rank: 'Web Master'},
+        {key: 'zortik', name: 'ZorTik', rank: 'Developer'},
+        {key: 'cybooo', name: 'cybooo', rank: 'Developer'},
+        {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper'},
+        {key: 'ajskjuu', name: 'iSquu', rank: 'Helper'},
+        {key: 'mirayi', name: 'Mirayi_', rank: 'Helper'},
+        {key: 'kolegadragan', name: 'KolegaDragan', rank: 'Helper'},
+        {key: 'cocowolffy', name: 'CocoWolffy', rank: 'Helper'},
+      ];
+      const {key, name, rank} = members[Math.floor(Math.random() * members.length)];
+      const find = (selector) => document.querySelector(selector);
 
-      document.querySelector('.figure').src = `/assets/team/${key}/back.webp`;
-      document.querySelector('.name').textContent = members[key];
+      find('.figure').src = `/assets/team/${key}/back.webp`;
+      find('.name').textContent = name;
+      find('.nick').textContent = name;
+      find('.rank').textContent = rank;
+      find('.rank').style.color = ranks[rank];
     </script>
   </body>
 </html>
