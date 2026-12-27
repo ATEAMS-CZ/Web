@@ -1,9 +1,8 @@
 import {RefObject, useEffect, useRef} from 'react';
+import {createStriderScene, SCENE_HEIGHT, SCENE_PADDING} from '../scenes/striderScene';
 import {loadImage} from '../utils/loadImage';
-import {createStriderScene, SCENE_HEIGHT, SCENE_PADDING} from '../utils/striderScene';
+import {PIXEL_SIZE} from '../utils/pixelCanvas';
 import {useInView} from './useInView';
-
-export const PIXEL_SIZE = 2;
 
 const LAVA_URL = '/assets/textures/lava-strip.webp';
 const FRAME_DURATION = 70;

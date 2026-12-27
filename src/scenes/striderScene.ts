@@ -1,3 +1,5 @@
+import {Context, fill, random} from '../utils/pixelCanvas';
+
 export const SCENE_HEIGHT = 22;
 export const SCENE_PADDING = 10;
 
@@ -21,19 +23,7 @@ const FOREST = [
   {gap: 21, speed: 1.25, top: 3, trunk: '#2c0912', leaves: '#6a0f1c', hasLights: true},
 ];
 
-type Context = CanvasRenderingContext2D;
-
-const random = (seed: number) => {
-  const value = Math.sin(seed * 127.1 + 3.7) * 43758.5453;
-  return value - Math.floor(value);
-};
-
 const wrap = (value: number, length: number) => ((value % length) + length) % length;
-
-const fill = (context: Context, color: string, x: number, y: number, width: number, height: number) => {
-  context.fillStyle = color;
-  context.fillRect(Math.round(x), Math.round(y), width, height);
-};
 
 const getDepths = (width: number) => {
   const isInside = (x: number, y: number) => {

@@ -1,8 +1,9 @@
 import {Box, chakra, Link} from '@chakra-ui/react';
 import React, {useRef, useState} from 'react';
 import {ADD_SERVER_URL} from '../../constants/links';
-import {PIXEL_SIZE, useStriderScene} from '../../hooks/useStriderScene';
-import {SCENE_HEIGHT, SCENE_PADDING} from '../../utils/striderScene';
+import {useStriderScene} from '../../hooks/useStriderScene';
+import {SCENE_HEIGHT, SCENE_PADDING} from '../../scenes/striderScene';
+import {PIXEL_SIZE} from '../../utils/pixelCanvas';
 
 const OVERFLOW = SCENE_PADDING * PIXEL_SIZE;
 

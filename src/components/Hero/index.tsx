@@ -1,14 +1,17 @@
-import {Box, Button, Flex, Heading, Image, Link, Text} from '@chakra-ui/react';
+import {Box, Button, Flex, Heading, Image, Text} from '@chakra-ui/react';
 import {faDiscord} from '@fortawesome/free-brands-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import React from 'react';
 import {DISCORD_URL} from '../../constants/links';
+import {loadCampfireScene} from '../../scenes/campfireScene';
+import {loadLogosScene} from '../../scenes/logosScene';
 import {AddServerButton} from '../AddServerButton';
 import {HeroScene} from '../HeroScene';
+import {NavLink} from '../NavLink';
 
 const navigation = [
-  {label: 'Servery', href: '#servery'},
-  {label: 'Tým', href: '#tym'},
+  {label: 'Servery', href: '#servery', loadScene: loadLogosScene},
+  {label: 'Tým', href: '#tym', loadScene: loadCampfireScene},
 ];
 
 export const Hero = () => (
@@ -48,17 +51,13 @@ export const Hero = () => (
       justifyContent={'space-between'}
       columnGap={8}
       paddingX={'page'}
-      paddingTop={4}
+      paddingTop={{base: 4, md: 6}}
       paddingBottom={{base: 2, md: 0}}
       background={{base: 'nether.800', md: 'none'}}
     >
       <Image src={'/assets/img/mark.webp'} alt={'ATEAMS'} width={'39px'} height={'40px'} />
       <Flex flexWrap={'wrap'} columnGap={{base: 5, md: 7}}>
-        {navigation.map(({label, href}) => (
-          <Link key={label} href={href} display={'inline-flex'} alignItems={'center'} minHeight={'44px'} fontWeight={600}>
-            {label}
-          </Link>
-        ))}
+        {navigation.map((item) => <NavLink key={item.href} {...item} />)}
         <AddServerButton />
       </Flex>
     </Flex>
