@@ -2,7 +2,7 @@ import {Box, keyframes, Link, ListItem} from '@chakra-ui/react';
 import React from 'react';
 import {PUPPET_GROUND, puppets} from '../../data/puppets';
 import {TeamMember} from '../../data/team';
-import {useWave} from '../../hooks/useWave';
+import {getWaveSource, useWave} from '../../hooks/useWave';
 import {Dog} from '../Dog';
 import {NameTag} from '../NameTag';
 import {Puppet} from '../Puppet';
@@ -43,7 +43,7 @@ interface TeammateProps {
 export const Teammate = ({member, index, offset}: TeammateProps) => {
   const {key, name, rank, link, hasDog} = member;
   const assets = `/assets/team/${key}`;
-  const waveSource = `${assets}/wave-60.webp`;
+  const waveSource = getWaveSource(key);
   const {isWaving, start, stop, finishLoop} = useWave(waveSource);
 
   const content = (

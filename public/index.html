@@ -116,10 +116,58 @@
             linear-gradient(90deg, rgba(12, 3, 4, .9), rgba(12, 3, 4, .78) calc(var(--page) + 460px), rgba(12, 3, 4, 0) calc(var(--page) + 780px));
         }
       }
+
+      .loading {
+        display: none;
+      }
+
+      .is-loading {
+        overflow: hidden;
+      }
+
+      .is-loading .loading {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(rgba(16, 4, 5, .68), rgba(16, 4, 5, .68)), url(data:image/webp;base64,UklGRnoBAABXRUJQVlA4TG0BAAAvH8AHADegJAACpGGJxP+n3FDTSApUXvWCIvyLQmkAAkyzkuT/T81/7PY5PABAURjdguzYdsM2VukoDURKCqABFmCByP9GwKvAD6xgqYj+xz72cCHSmzFdThvnaFnuj0Dlt2Xo1iLxuf17Q89A+ngIXT7O9MPB39T2dZraPsRAlPu2i6cepkHURD9G5BtqZlx3sb/eWUXfYwve87dbrsmCpr5yAUesuQpuTAnSP3jfhdQAxl9Ub1wT5Z5VeSY+X0VUjoP/J36uvlmCCP266i48jybMcj9Tec/su0gwdc/qsQp+VW+pe5AQwo2AyHYlin5RY83qrXEWUl9hvO/Kh9Wa7LJpoCawXesu2NbEkqjegpMuD1EdWbk9LQv6aXq5jOxy6Eh9yrDrJ7rJ+Hna2ANQ+yb0Kt/1eHFNl79KcP5+SLt4F/QCed+QtkXUhCtRa7rJw5PMYVlrQqgtSLjrRcKj+mYJpMvIor4JlSimAgA=) 50% 50% / 64px;
+        image-rendering: pixelated;
+        transition: opacity .25s;
+      }
+
+      .is-loaded .loading {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loading-percent {
+        position: absolute;
+        bottom: calc(50% + 143px);
+        color: #fff;
+        font: 600 24px/1 'Rubik', system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 2px 0 #000;
+      }
+
+      .loading canvas {
+        width: 246px;
+        height: 246px;
+        background: url(data:image/webp;base64,UklGRvACAABXRUJQVlA4TOMCAAAvKAAKAJ+gqG0jprcHh+OP8V6loSCSDeo9/yIS6KJ/BQWMokZSmNA7IvBvkN/8x/ZWRxrICt0endAqWCifMEEKC2VaqKFQIJyZIifxYH/PQbGNJEmSVDO1T2/fzb76S9uLlSHTLDw9ov8T8H69aVRvTAuRCAlgsUnEIqX5iwmo0kqikWBp0NBGgoogECuNBBsqGqAao5qm1gYtxkQ1GmMU0kTC57/6muZCbEAl2mCsmn9ITXrVqlZLI1bQ+g/2qmpQG5Ig1IjVL/NpZoRESy211VCINg3k89elvl8QrBWT+mKKjYHQr1lNopX32qI1VYp8nUySrPf5uibJJJkko0jfYyx2vr3OXnsWe2b2nj37NcaaVBtn9uzZq7N3DXv27L337E3FaNsYZxa2s/dQ1YQwe2+jtpRI8ugCn4Xr5QkrvXz0mSuK3ompzwd3A6xcFp48EgE00bv2Qn3yuPJ8vS+pjz658yhc3IqJFfzvMdp23VXTmUdvHlPNnZqUSPn/POGcVZur0ec5yTmn9tKmoSLnyeIc9GoxnvNc4aB6tVVL0jNnzSxLIa09c9acUykpNTX+5RzaSggwcw7nBEOiWLXzfZZGqWjUvWd1Q4mgjdQ9ey9tFBPFPXsvrEraiHSvPXunqFVFsmfv3dqotMreH2u3N9EQsEE/dru9bZOY5uNHXXq//fiwwpuoWf1hfYvemhh/vCzVqla9kw/Xi/cbWq3wcz46nZlO23lt23FmOuQOrcLHzHRm1l2VmVl8zLhWZ4bEO1Hk1znWrrUE80fPOXvt8xolFmpCG93nnKi4zz7uc84+NQKIbaSmv9dae+lae6/YtdbStqFSi1RK9tp7fdr791pNjXsFE7WRGoTYvuy99qrV1rwUm8SYSpqSrnXOokRJatGkpkRAY6Fw1qlYpLa+1kptGktRYipG0mrUWJM2iYRgValRrUCIacRgiDZNa9HWkhiTKDENFTESg0aUBGkrSiMKAA==) 0 0 / 100% 100%;
+        image-rendering: pixelated;
+      }
     </style>
   </head>
   <body>
     <noscript>Pro zobrazení této stránky je potřeba povolit JavaScript.</noscript>
+    <div class="loading" role="progressbar" aria-label="Načítání webu" aria-valuemin="0" aria-valuemax="100">
+      <span class="loading-percent">0 %</span>
+      <canvas width="41" height="41"></canvas>
+    </div>
+    <script>
+      document.documentElement.classList.add('is-loading');
+    </script>
     <div id="root">
       <div class="hero-shell" aria-hidden="true">
         <picture>
@@ -130,5 +178,117 @@
         </picture>
       </div>
     </div>
+    <script>
+      (() => {
+        const TIME_LIMIT = 8000;
+        const APP_WEIGHT = 27;
+        const HERO_WEIGHT = 37;
+        const ASSET_WEIGHT = 4;
+        const REVEAL_SPEED = 140;
+        const LOGO_DURATION = 700;
+        const FADE_DURATION = 250;
+        const SPREAD = .56;
+        const JITTER = .02;
+        const STATUSES = [
+          {until: .32, color: 'rgba(10, 3, 4, .78)'},
+          {until: .36, color: 'rgba(10, 3, 4, .5)'},
+          {until: .4, color: '#ff8a3d'},
+        ];
+        const EMPTY_COLOR = '#0a0304';
+        const assets = [
+          'scenes/hero-glow-a',
+          'scenes/hero-glow-b',
+          'scenes/hero-lava-0',
+          'scenes/hero-lava-1',
+          'scenes/hero-lava-2',
+          'scenes/portal-mask',
+          'textures/lava-flow',
+          'textures/portal',
+          'img/mark',
+        ];
+
+        const page = document.documentElement;
+        const root = document.querySelector('#root');
+        const hero = root.querySelector('img');
+        const loading = document.querySelector('.loading');
+        const percent = loading.querySelector('.loading-percent');
+        const canvas = loading.querySelector('canvas');
+        const context = canvas.getContext('2d');
+        const size = canvas.width;
+        const middle = (size - 1) / 2;
+        const chunks = Array.from({length: size * size}, (_, index) => {
+          const x = index % size;
+          const y = Math.floor(index / size);
+          const distance = Math.max(Math.abs(x - middle), Math.abs(y - middle)) / middle;
+          return {x, y, start: distance * SPREAD + Math.random() * JITTER};
+        });
+        const startedAt = performance.now();
+        let loaded = 0;
+        let shown = 0;
+        let previous = startedAt;
+
+        const settle = (image) => new Promise((resolve) => {
+          if (image.complete) return resolve();
+          image.addEventListener('load', resolve, {once: true});
+          image.addEventListener('error', resolve, {once: true});
+        });
+
+        const request = (name) => {
+          const image = new Image();
+          image.src = `/assets/${name}.webp`;
+          return settle(image);
+        };
+
+        const mount = new Promise((resolve) => {
+          new MutationObserver((_, observer) => {
+            if (root.querySelector('.hero-shell')) return;
+            observer.disconnect();
+            resolve();
+          }).observe(root, {childList: true});
+        });
+
+        const track = (task, weight) => task.then(() => {
+          loaded += weight;
+        });
+
+        const draw = () => {
+          const progress = shown / 100;
+          context.clearRect(0, 0, size, size);
+          chunks.forEach(({x, y, start}) => {
+            const age = progress - start;
+            const status = STATUSES.find(({until}) => age < until);
+            if (!status) return;
+            context.fillStyle = age < 0 ? EMPTY_COLOR : status.color;
+            context.fillRect(x, y, 1, 1);
+          });
+          percent.textContent = `${Math.floor(shown)} %`;
+          loading.setAttribute('aria-valuenow', Math.floor(shown));
+        };
+
+        const finish = () => {
+          page.classList.add('is-loaded');
+          setTimeout(() => {
+            page.classList.remove('is-loading', 'is-loaded');
+            loading.remove();
+          }, FADE_DURATION);
+        };
+
+        const update = (now) => {
+          const target = now - startedAt > TIME_LIMIT ? 100 : loaded;
+          const step = (now - previous) * REVEAL_SPEED / 1000;
+          previous = now;
+          shown = Math.min(target, shown + step);
+          draw();
+          if (shown < 100) return requestAnimationFrame(update);
+          setTimeout(finish, LOGO_DURATION);
+        };
+
+        track(settle(hero), HERO_WEIGHT);
+        track(mount, APP_WEIGHT);
+        assets.forEach((name) => track(request(name), ASSET_WEIGHT));
+        draw();
+        requestAnimationFrame(update);
+      })();
+    </script>
   </body>
 </html>
