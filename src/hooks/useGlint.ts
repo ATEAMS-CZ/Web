@@ -46,14 +46,16 @@ export const useGlint = (ref: RefObject<HTMLCanvasElement>, src: string, isActiv
       const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const draw = (time: number) => {
-        pattern.setTransform(new DOMMatrix()
-            .rotate(TILT)
-            .translate(-(time % PERIOD_X) / PERIOD_X * tile, (time % PERIOD_Y) / PERIOD_Y * tile)
-            .scale(tile / texture.naturalWidth));
+        const scale = tile / texture.naturalWidth;
+        const reach = texture.naturalWidth * 2;
 
-        lightContext.globalCompositeOperation = 'copy';
+        lightContext.globalCompositeOperation = 'source-over';
+        lightContext.rotate(TILT * Math.PI / 180);
+        lightContext.translate(-(time % PERIOD_X) / PERIOD_X * tile, (time % PERIOD_Y) / PERIOD_Y * tile);
+        lightContext.scale(scale, scale);
         lightContext.fillStyle = pattern;
-        lightContext.fillRect(0, 0, size, size);
+        lightContext.fillRect(-reach, -reach, reach * 2, reach * 2);
+        lightContext.setTransform(1, 0, 0, 1, 0, 0);
         lightContext.globalCompositeOperation = 'destination-in';
         lightContext.drawImage(shape, 0, 0);
 
