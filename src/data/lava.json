@@ -1,0 +1,89 @@
+{
+  "hero": [
+    {
+      "left": 38.955,
+      "top": 16.077,
+      "width": 2.364,
+      "height": 44.308,
+      "tileWidth": 80.192,
+      "tileHeight": 7.24,
+      "offset": 0.0
+    },
+    {
+      "left": 71.136,
+      "top": 10.692,
+      "width": 2.136,
+      "height": 48.538,
+      "tileWidth": 78.298,
+      "tileHeight": 5.832,
+      "offset": 88.235
+    },
+    {
+      "left": 48.682,
+      "top": 71.385,
+      "width": 2.636,
+      "height": 12.154,
+      "tileWidth": 98.276,
+      "tileHeight": 17.089,
+      "offset": 0.0
+    }
+  ],
+  "cave": [
+    {
+      "left": 18.516,
+      "top": 20.759,
+      "width": 5.078,
+      "height": 71.875,
+      "tileWidth": 41.308,
+      "tileHeight": 16.677,
+      "offset": 1.311
+    },
+    {
+      "left": 74.375,
+      "top": 31.027,
+      "width": 5.0,
+      "height": 61.607,
+      "tileWidth": 41.953,
+      "tileHeight": 19.457,
+      "offset": 26.918
+    }
+  ],
+  "footer": [
+    {
+      "left": 7.812,
+      "top": 28.869,
+      "width": 3.555,
+      "height": 41.369,
+      "tileWidth": 49.451,
+      "tileHeight": 32.374,
+      "offset": 1.522
+    },
+    {
+      "left": 27.148,
+      "top": 16.667,
+      "width": 3.555,
+      "height": 53.571,
+      "tileWidth": 49.451,
+      "tileHeight": 25.0,
+      "offset": 0.87
+    },
+    {
+      "left": 72.227,
+      "top": 16.667,
+      "width": 4.141,
+      "height": 53.571,
+      "tileWidth": 42.453,
+      "tileHeight": 25.0,
+      "offset": 25.574
+    },
+    {
+      "left": 93.906,
+      "top": 16.667,
+      "width": 3.555,
+      "height": 53.571,
+      "tileWidth": 49.451,
+      "tileHeight": 25.0,
+      "offset": 0.652
+    }
+  ]
+}

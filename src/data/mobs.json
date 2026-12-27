@@ -1,0 +1,148 @@
+{
+  "footer": [
+    {
+      "name": "blaze",
+      "x": -439,
+      "y": 212,
+      "scale": 0.796,
+      "flip": false
+    },
+    {
+      "name": "ghast",
+      "x": -832,
+      "y": 165,
+      "scale": 0.641,
+      "flip": true
+    },
+    {
+      "name": "piglin",
+      "x": 772,
+      "y": 246,
+      "scale": 0.86,
+      "flip": true
+    }
+  ],
+  "servers": [
+    {
+      "name": "piglin",
+      "x": -525,
+      "y": 823,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "wither",
+      "x": -262,
+      "y": 823,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "ghast",
+      "x": 0,
+      "y": 754,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "strider",
+      "x": 262,
+      "y": 823,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "blaze",
+      "x": -535,
+      "y": 1114,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "strider",
+      "x": 0,
+      "y": 1141,
+      "scale": 1.037,
+      "flip": true
+    },
+    {
+      "name": "piglin",
+      "x": 262,
+      "y": 1141,
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "name": "ghast",
+      "x": 551,
+      "y": 1112,
+      "scale": 0.933,
+      "flip": false
+    },
+    {
+      "name": "strider",
+      "x": 228,
+      "y": 262,
+      "scale": 1.019,
+      "flip": false
+    },
+    {
+      "name": "fan-cocowolffy",
+      "x": 450,
+      "y": 298,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "fan-ajskjuu",
+      "x": 576,
+      "y": 298,
+      "scale": 1.0,
+      "flip": false
+    },
+    {
+      "name": "fan-onlyari",
+      "x": 108,
+      "y": 298,
+      "scale": 1.0,
+      "flip": false
+    }
+  ],
+  "mobile": [
+    {
+      "name": "ghast",
+      "x": 0,
+      "y": 1047,
+      "scale": 1.127,
+      "flip": false
+    },
+    {
+      "name": "piglin",
+      "x": 0,
+      "y": 1593,
+      "scale": 1.477,
+      "flip": false
+    },
+    {
+      "name": "strider",
+      "x": 0,
+      "y": 2036,
+      "scale": 1.392,
+      "flip": false
+    },
+    {
+      "name": "blaze",
+      "x": 0,
+      "y": 2441,
+      "scale": 1.448,
+      "flip": false
+    },
+    {
+      "name": "fan-cocowolffy",
+      "x": 207,
+      "y": 367,
+      "scale": 1.258,
+      "flip": false
+    }
+  ]
+}
