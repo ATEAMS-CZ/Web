@@ -69,7 +69,7 @@ export const Footer = () => (
         Textury bloků a mobů: <Link href={TEXTURES_URL} isExternal textDecoration={'underline'}>Faithful 32x</Link> (<Link href={TEXTURES_LICENSE_URL} isExternal textDecoration={'underline'}>licence</Link>)
       </Text>
       <Text>
-        Maintained by <Link href={MAINTAINER_URL} isExternal textDecoration={'underline'}>Vladimír Urík</Link>
+        Web crafted by <Link href={MAINTAINER_URL} isExternal textDecoration={'underline'}>Vladimír Urík</Link>
       </Text>
     </Flex>
   </Stage>
