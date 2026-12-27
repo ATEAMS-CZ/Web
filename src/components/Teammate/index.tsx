@@ -10,10 +10,14 @@ import {Puppet} from '../Puppet';
 export const TEAMMATE_WIDTH = 136;
 
 const IDLE_ENERGY = 0.5;
-const FRAME_WIDTH = 208;
-const FRAME_HEIGHT = 216;
+const RIG_WIDTH = 208;
+const RIG_HEIGHT = 216;
+const FRAME_WIDTH = 190;
+const FRAME_HEIGHT = 186;
+const FRAME_LEFT = 1 - RIG_WIDTH / 2;
 const FRAMES_PER_ROW = 30;
-const FRAME_COUNT = 60;
+const FRAME_COUNT = 120;
+const ROW_COUNT = FRAME_COUNT / FRAMES_PER_ROW;
 const ROW_WIDTH = FRAME_WIDTH * FRAMES_PER_ROW;
 
 const getFramePosition = (frame: number) =>
@@ -39,7 +43,8 @@ interface TeammateProps {
 export const Teammate = ({member, index, offset}: TeammateProps) => {
   const {key, name, rank, link, hasDog} = member;
   const assets = `/assets/team/${key}`;
-  const {isWaving, start, stop, finishLoop} = useWave(`${assets}/wave.webp`);
+  const waveSource = `${assets}/wave-60.webp`;
+  const {isWaving, start, stop, finishLoop} = useWave(waveSource);
 
   const content = (
     <>
@@ -58,9 +63,9 @@ export const Teammate = ({member, index, offset}: TeammateProps) => {
           position={'absolute'}
           bottom={`-${PUPPET_GROUND}px`}
           left={'50%'}
-          width={`${FRAME_WIDTH}px`}
-          height={`${FRAME_HEIGHT}px`}
-          marginLeft={`-${FRAME_WIDTH / 2}px`}
+          width={`${RIG_WIDTH}px`}
+          height={`${RIG_HEIGHT}px`}
+          marginLeft={`-${RIG_WIDTH / 2}px`}
           transform={{base: 'scale(.9)', xl: 'none'}}
           transformOrigin={'50% 100%'}
           pointerEvents={'none'}
@@ -69,14 +74,14 @@ export const Teammate = ({member, index, offset}: TeammateProps) => {
         {isWaving && (
           <Box
             position={'absolute'}
-            bottom={'-16px'}
+            bottom={'-6px'}
             left={'50%'}
             width={`${FRAME_WIDTH}px`}
             height={`${FRAME_HEIGHT}px`}
-            marginLeft={`-${FRAME_WIDTH / 2}px`}
+            marginLeft={`${FRAME_LEFT}px`}
             pointerEvents={'none'}
-            backgroundImage={`url(${assets}/wave.webp)`}
-            backgroundSize={`${ROW_WIDTH}px ${FRAME_HEIGHT * 2}px`}
+            backgroundImage={`url(${waveSource})`}
+            backgroundSize={`${ROW_WIDTH}px ${FRAME_HEIGHT * ROW_COUNT}px`}
             animation={`${wave} 2s step-end infinite`}
             onAnimationIteration={finishLoop}
           />

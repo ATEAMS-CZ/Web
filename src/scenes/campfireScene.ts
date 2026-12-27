@@ -1,6 +1,6 @@
 import {team} from '../data/team';
 import {loadImage} from '../utils/loadImage';
-import {clamp, Context, easeOutBack, fill, random} from '../utils/pixelCanvas';
+import {clamp, Context, easeOutBack, fill, fillSmooth, glide, random, snap} from '../utils/pixelCanvas';
 import {shuffle} from '../utils/shuffle';
 import {HOVER_MARGIN, HoverSceneLoader} from './hoverScene';
 
@@ -58,8 +58,8 @@ const drawPlatform = (context: Context, center: number, floor: number) => {
 const drawCamper = (context: Context, sprite: HTMLImageElement, center: number, floor: number, time: number, seat: typeof seats[number]) => {
   const x = center + seat.x;
   const y = floor - 15;
-  const nod = Math.sin(time * 2.4 + seat.x) > 0.6 ? 1 : 0;
-  const lift = Math.floor(time * 2 + seat.x) % 2;
+  const nod = snap(clamp(Math.sin(time * 2.4 + seat.x) * 2 - 0.7));
+  const lift = snap(0.5 - Math.cos((time * 2 + seat.x) * Math.PI) / 2);
 
   context.drawImage(sprite, 8, 0, 8, 6, x, y + 8, 8, 6);
   context.drawImage(sprite, 8, 7, 8, 3, x + seat.legShift, y + 12, 8, 3);
@@ -79,9 +79,11 @@ const drawFire = (context: Context, center: number, floor: number, time: number)
   fill(context, '#ffb84a', center + 3, floor - 2, 2, 1);
 
   const flicker = Math.floor(time * FLAME_RATE);
+  const blend = time * FLAME_RATE - flicker;
   for (let column = -FLAME_SPREAD; column <= FLAME_SPREAD; column++) {
-    const height = (6 - Math.abs(column)) * 1.35 * (0.65 + random(column + flicker * 7) * 0.6);
-    flames.forEach((flame) => fill(context, flame.color, center + column, floor - 4 - height * flame.height, 1, height * flame.height));
+    const strength = random(column + flicker * 7) * (1 - blend) + random(column + (flicker + 1) * 7) * blend;
+    const height = (6 - Math.abs(column)) * 1.35 * (0.65 + strength * 0.6);
+    flames.forEach((flame) => fillSmooth(context, flame.color, center + column, floor - 4 - height * flame.height, 1, height * flame.height));
   }
 };
 
@@ -90,7 +92,7 @@ const drawSparks = (context: Context, center: number, floor: number, time: numbe
     const age = (time * 0.7 + random(index)) % 1;
     const size = age < 0.4 ? 1 : 2;
     context.globalAlpha = (1 - age) * opacity * (age < 0.4 ? 1 : 0.5);
-    fill(context, age < 0.4 ? '#ffb347' : '#9a8a8a', center + Math.sin(age * 7 + index) * 3, floor - 10 - age * 14, size, size);
+    fillSmooth(context, age < 0.4 ? '#ffb347' : '#9a8a8a', center + Math.sin(age * 7 + index) * 3, floor - 10 - age * 14, size, size);
   }
 };
 
@@ -104,7 +106,7 @@ export const loadCampfireScene: HoverSceneLoader = async () => {
     },
     draw: (context, {time, progress, width}) => {
       const center = Math.round(width / 2);
-      const floor = Math.round(FLOOR - DROP * (1 - easeOutBack(progress)));
+      const drop = -DROP * (1 - easeOutBack(progress));
       const opacity = clamp(progress * 2);
 
       context.save();
@@ -112,12 +114,14 @@ export const loadCampfireScene: HoverSceneLoader = async () => {
       context.rect(-HOVER_MARGIN.x, TEXT_BOTTOM, width + 2 * HOVER_MARGIN.x, FLOOR + HOVER_MARGIN.bottom);
       context.clip();
 
-      drawGlow(context, center, floor - 8, opacity * (0.3 + 0.07 * Math.sin(time * 9)));
-      context.globalAlpha = opacity;
-      drawPlatform(context, center, floor);
-      seats.forEach((seat, index) => drawCamper(context, campers[index], center, floor, time, seat));
-      drawFire(context, center, floor, time);
-      drawSparks(context, center, floor, time, opacity);
+      glide(context, 0, drop, () => {
+        drawGlow(context, center, FLOOR - 8, opacity * (0.3 + 0.07 * Math.sin(time * 9)));
+        context.globalAlpha = opacity;
+        drawPlatform(context, center, FLOOR);
+        seats.forEach((seat, index) => drawCamper(context, campers[index], center, FLOOR, time, seat));
+        drawFire(context, center, FLOOR, time);
+        drawSparks(context, center, FLOOR, time, opacity);
+      });
       context.restore();
     },
   };

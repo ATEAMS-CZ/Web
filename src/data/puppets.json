@@ -1,4 +1,26 @@
 {
+  "taxi": {
+    "width": 176,
+    "height": 212,
+    "lids": 0,
+    "layers": [
+      {
+        "role": "legL",
+        "x": 54.2,
+        "y": 68.7
+      },
+      {
+        "role": "legR",
+        "x": 45.8,
+        "y": 69.0
+      },
+      {
+        "role": "body",
+        "x": 50.0,
+        "y": 68.9
+      }
+    ]
+  },
   "piglin": {
     "width": 116,
     "height": 136,

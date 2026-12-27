@@ -1,7 +1,7 @@
 import {ADD_SERVER_URL} from '../constants/links';
 import {servers} from '../data/servers';
 import {loadImage} from '../utils/loadImage';
-import {easeOut, easeOutBack, shrinkImage} from '../utils/pixelCanvas';
+import {easeOut, easeOutBack, shrinkImage, snap} from '../utils/pixelCanvas';
 import {shuffle} from '../utils/shuffle';
 import {HoverSceneLoader} from './hoverScene';
 
@@ -29,7 +29,7 @@ export const loadLogosScene: HoverSceneLoader = async () => {
         const y = HIDDEN_Y - appearance * RISE + Math.sin(time * 3.4 + index * 1.4) * appearance + (LOGO_SIZE - logo.height) / 2;
 
         context.globalAlpha = easeOut(progress);
-        context.drawImage(logo, Math.round(x), Math.round(y));
+        context.drawImage(logo, snap(x), snap(y));
       });
       context.globalAlpha = 1;
     },

@@ -1,11 +1,10 @@
 import {RefObject, useEffect, useRef} from 'react';
 import {createStriderScene, SCENE_HEIGHT, SCENE_PADDING} from '../scenes/striderScene';
 import {loadImage} from '../utils/loadImage';
-import {PIXEL_SIZE} from '../utils/pixelCanvas';
+import {DENSITY, PIXEL_SIZE} from '../utils/pixelCanvas';
 import {useInView} from './useInView';
 
 const LAVA_URL = '/assets/textures/lava-strip.webp';
-const FRAME_DURATION = 70;
 const SPEED = {calm: 7, active: 17};
 const EMBERS = {calm: 6, active: 13};
 const STILL_STATE = {time: 1, travel: 24, embers: 0};
@@ -33,9 +32,10 @@ export const useStriderScene = (ref: RefObject<HTMLCanvasElement>, isActive: boo
 
       const getWidth = () => Math.round(canvas.clientWidth / PIXEL_SIZE);
       const prepare = () => {
-        canvas.width = getWidth();
-        canvas.height = SCENE_HEIGHT + 2 * SCENE_PADDING;
-        return createStriderScene(context, canvas.width - 2 * SCENE_PADDING, lava);
+        const width = getWidth();
+        canvas.width = width * DENSITY;
+        canvas.height = (SCENE_HEIGHT + 2 * SCENE_PADDING) * DENSITY;
+        return createStriderScene(context, width - 2 * SCENE_PADDING, lava);
       };
       let draw = prepare();
 
@@ -47,11 +47,9 @@ export const useStriderScene = (ref: RefObject<HTMLCanvasElement>, isActive: boo
       let last = performance.now();
       const tick = (now: number) => {
         frame = window.requestAnimationFrame(tick);
-        if (now - last < FRAME_DURATION) return;
-
-        const delta = Math.min(now - last, 200) / 1000;
+        const delta = Math.max(0, Math.min(now - last, 200)) / 1000;
         last = now;
-        if (canvas.width !== getWidth()) draw = prepare();
+        if (canvas.width !== getWidth() * DENSITY) draw = prepare();
         state.current.time += delta;
         state.current.travel += delta * SPEED[mood.current];
         draw({...state.current, embers: EMBERS[mood.current]});

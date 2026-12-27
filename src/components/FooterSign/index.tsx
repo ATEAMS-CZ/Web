@@ -50,7 +50,7 @@ export const FooterSign = ({label, href, icon, carrier, left, top, tilt}: Footer
     width={`${SIGN_WIDTH}px`}
     height={`${SIGN_HEIGHT}px`}
     transformOrigin={`50% ${GROUND - top + SIGN_HEIGHT / 2}px`}
-    transition={'transform .18s steps(3)'}
+    transition={'transform .18s ease-out'}
     animation={carrier === 'ghast' ? `${hover} 2.6s ease-in-out infinite alternate` : `${wobble} 1.9s ease-in-out infinite alternate`}
     _hover={{transform: 'translateY(-10px)'}}
     _before={{

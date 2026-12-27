@@ -2,12 +2,12 @@ import {Box, BoxProps, keyframes} from '@chakra-ui/react';
 import React from 'react';
 import {floors, MobPlacement, mobs, MobScene} from '../../data/mobs';
 import {PUPPET_GROUND, puppets} from '../../data/puppets';
+import {Blaze} from '../Blaze';
 import {FigureTag} from '../FigureTag';
 import {FallingTears, SlidingTears} from '../GhastTears';
 import {Puppet} from '../Puppet';
 import {Stage} from '../Stage';
 
-const BLAZE_FRAMES = 24;
 const FLOAT_OFFSET = 0.7;
 const FAN_PREFIX = 'fan-';
 const FLYING_MOBS = ['ghast', 'blaze'];
@@ -27,12 +27,6 @@ const breathe = keyframes`
   }
 `;
 
-const spin = keyframes`
-  to {
-    background-position-x: ${BLAZE_FRAMES / (BLAZE_FRAMES - 1) * 100}%;
-  }
-`;
-
 interface MobProps extends MobPlacement {
   scene: MobScene;
   offset: number;
@@ -40,7 +34,6 @@ interface MobProps extends MobPlacement {
 
 const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
   const rig = puppets[name];
-  const src = `/assets/mobs/${name}.webp`;
   const height = rig.height * scale;
   const floatDelay = offset * FLOAT_OFFSET;
   const floor = (floors[scene].find((level) => level >= y) ?? y) - y + height - PUPPET_GROUND * scale;
@@ -60,16 +53,7 @@ const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
         transformOrigin={'50% 100%'}
         animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${floatDelay}s infinite alternate`}
       >
-        {name === 'blaze' ? (
-          <Box
-            height={'100%'}
-            backgroundImage={`url(${src})`}
-            backgroundSize={`${BLAZE_FRAMES * 100}% 100%`}
-            animation={`${spin} 1.2s steps(${BLAZE_FRAMES}) infinite`}
-          />
-        ) : (
-          <Puppet src={src} rig={rig} height={'100%'} offset={offset} />
-        )}
+        {name === 'blaze' ? <Blaze /> : <Puppet src={`/assets/mobs/${name}.webp`} rig={rig} height={'100%'} offset={offset} />}
         {name === 'ghast' && <SlidingTears height={height} index={offset} floatDelay={floatDelay} />}
       </Box>
       {name === 'ghast' && <FallingTears height={height} floor={floor} index={offset} floatDelay={floatDelay} />}

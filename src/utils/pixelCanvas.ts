@@ -2,6 +2,8 @@ export type Context = CanvasRenderingContext2D;
 
 export const PIXEL_SIZE = 2;
 
+export const DENSITY = PIXEL_SIZE * Math.ceil(window.devicePixelRatio);
+
 export const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export const easeOut = (value: number) => 1 - (1 - clamp(value)) ** 3;
@@ -19,6 +21,20 @@ export const random = (seed: number) => {
 export const fill = (context: Context, color: string, x: number, y: number, width: number, height: number) => {
   context.fillStyle = color;
   context.fillRect(Math.round(x), Math.round(y), Math.round(width), Math.round(height));
+};
+
+export const snap = (value: number) => Math.round(value * DENSITY) / DENSITY;
+
+export const glide = (context: Context, x: number, y: number, draw: () => void) => {
+  context.save();
+  context.translate(snap(x), snap(y));
+  draw();
+  context.restore();
+};
+
+export const fillSmooth = (context: Context, color: string, x: number, y: number, width: number, height: number) => {
+  context.fillStyle = color;
+  context.fillRect(snap(x), snap(y), snap(width), snap(height));
 };
 
 export const shrinkImage = (image: HTMLImageElement, size: number) => {

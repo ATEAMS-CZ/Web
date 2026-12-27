@@ -1,4 +1,4 @@
-import {Context, fill, random} from '../utils/pixelCanvas';
+import {Context, DENSITY, fill, fillSmooth, glide, random} from '../utils/pixelCanvas';
 
 export const SCENE_HEIGHT = 22;
 export const SCENE_PADDING = 10;
@@ -12,8 +12,10 @@ export interface SceneState {
 const CORNER = [5, 3, 2, 1, 1];
 const LAVA_DEPTH = 6;
 const LAVA_FRAMES = 20;
+const LAVA_RATE = 8;
 const BLOCK = 16;
 const STRIDER_WIDTH = 11;
+const STRIDE_RATE = 0.72 * Math.PI;
 const EMBER_LIFETIME = 2.2;
 const EMBER_COLORS = ['#ffb347', '#ff7a1f', '#ffe08a'];
 const SKY = ['#14040c', '#18060d', '#1d070f', '#220810', '#280a12', '#2e0b14', '#340c16', '#3b0d18', '#430e1a', '#4a0f1c', '#4a0f1c'];
@@ -63,44 +65,60 @@ const drawForest = (context: Context, width: number, travel: number) => {
 
     for (let index = 0; index < count; index++) {
       const x = wrap(index * gap - travel * speed, count * gap) - gap;
-      const y = top + random(index) * 4;
-      fill(context, trunk, x + 3, y, hasLights ? 3 : 2, SCENE_HEIGHT);
-      fill(context, leaves, x - 1, y, 11, 3);
-      fill(context, leaves, x + 1, y - 2, 7, 2);
-      if (!hasLights) continue;
+      const y = top + Math.round(random(index) * 4);
 
-      fill(context, '#ffb84a', x + 1, y + 1, 2, 1);
-      fill(context, leaves, x - 1, y + 3, 1, 2);
-      fill(context, leaves, x + 8, y + 3, 1, 3);
+      glide(context, x, y, () => {
+        fill(context, trunk, 3, 0, hasLights ? 3 : 2, SCENE_HEIGHT);
+        fill(context, leaves, -1, 0, 11, 3);
+        fill(context, leaves, 1, -2, 7, 2);
+        if (!hasLights) return;
+
+        fill(context, '#ffb84a', 1, 1, 2, 1);
+        fill(context, leaves, -1, 3, 1, 2);
+        fill(context, leaves, 8, 3, 1, 3);
+      });
     }
   });
 };
 
 const drawLava = (context: Context, width: number, lava: HTMLImageElement, {time, travel}: SceneState) => {
   const top = SCENE_HEIGHT - LAVA_DEPTH;
-  const step = Math.floor(time * 8) % (2 * LAVA_FRAMES - 2);
-  const frame = step < LAVA_FRAMES ? step : 2 * LAVA_FRAMES - 2 - step;
+  const cycle = 2 * LAVA_FRAMES - 2;
+  const position = time * LAVA_RATE;
+  const drawFrame = (index: number, opacity: number) => {
+    const step = index % cycle;
+    const frame = step < LAVA_FRAMES ? step : cycle - step;
 
-  for (let x = -Math.floor(wrap(travel * 1.7, BLOCK)); x < width; x += BLOCK) {
-    context.drawImage(lava, frame * BLOCK, 0, BLOCK, LAVA_DEPTH, x, top, BLOCK, LAVA_DEPTH);
-  }
+    context.globalAlpha = opacity;
+    for (let x = 0; x < width + BLOCK; x += BLOCK) {
+      context.drawImage(lava, frame * BLOCK, 0, BLOCK, LAVA_DEPTH, x, 0, BLOCK, LAVA_DEPTH);
+    }
+    context.globalAlpha = 1;
+  };
+
+  glide(context, -wrap(travel * 1.7, BLOCK), top, () => {
+    drawFrame(Math.floor(position), 1);
+    drawFrame(Math.floor(position) + 1, position % 1);
+  });
   fill(context, '#ffd56a', 0, top, width, 1);
 };
 
 const drawStrider = (context: Context, width: number, travel: number) => {
   const x = wrap(travel, width + 30) - 16;
-  const step = Math.floor(travel * 0.72) % 2;
-  const y = SCENE_HEIGHT - 16 - step;
+  const stride = Math.sin(travel * STRIDE_RATE);
+  const y = SCENE_HEIGHT - 16;
 
-  fill(context, '#5a3a3a', x + 2, y + 8, 2, 4 + step);
-  fill(context, '#4a2d2f', x + 7, y + 8, 2, 5 - step);
-  fill(context, '#d8443a', x, y, STRIDER_WIDTH, 8);
-  fill(context, '#f0685a', x, y, STRIDER_WIDTH, 2);
-  fill(context, '#ffffff', x + 7, y + 3, 1, 1);
-  fill(context, '#ffffff', x + 10, y + 3, 1, 1);
-  fill(context, '#5c1512', x + 7, y + 6, 4, 1);
-  fill(context, '#e0b0a0', x - 1, y + 2, 1, 1);
-  fill(context, '#e0b0a0', x - 2, y + 1, 1, 1);
+  glide(context, x + stride, y, () => fill(context, '#5a3a3a', 2, 6, 2, 6));
+  glide(context, x - stride, y, () => fill(context, '#4a2d2f', 7, 6, 2, 6));
+  glide(context, x, y - Math.abs(stride), () => {
+    fill(context, '#d8443a', 0, 0, STRIDER_WIDTH, 8);
+    fill(context, '#f0685a', 0, 0, STRIDER_WIDTH, 2);
+    fill(context, '#ffffff', 7, 3, 1, 1);
+    fill(context, '#ffffff', 10, 3, 1, 1);
+    fill(context, '#5c1512', 7, 6, 4, 1);
+    fill(context, '#e0b0a0', -1, 2, 1, 1);
+    fill(context, '#e0b0a0', -2, 1, 1, 1);
+  });
 };
 
 const drawEmbers = (context: Context, width: number, {time, embers}: SceneState) => {
@@ -114,7 +132,7 @@ const drawEmbers = (context: Context, width: number, {time, embers}: SceneState)
     const x = 3 + random(seed) * (width - 6) + Math.sin(progress * 6 + index) * 2;
     const y = SCENE_HEIGHT - LAVA_DEPTH - progress * 21;
     const size = random(seed + 1) > 0.6 && progress < 0.5 ? 2 : 1;
-    fill(context, EMBER_COLORS[Math.floor(random(seed + 2) * EMBER_COLORS.length)], x, y, size, size);
+    fillSmooth(context, EMBER_COLORS[Math.floor(random(seed + 2) * EMBER_COLORS.length)], x, y, size, size);
   }
 };
 
@@ -128,8 +146,9 @@ export const createStriderScene = (context: Context, width: number, lava: HTMLIm
   });
 
   return (state: SceneState) => {
-    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.setTransform(DENSITY, 0, 0, DENSITY, 0, 0);
     context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+    context.imageSmoothingEnabled = false;
     context.translate(SCENE_PADDING, SCENE_PADDING);
 
     context.save();
