@@ -62,6 +62,7 @@ interface Motion {
 const motions: Record<PuppetRole, Motion | undefined> = {
   base: undefined,
   body: {keyframes: sway, duration: 1.5, alternate: true, angles: [-4, 4], shift: 1, drop: 3},
+  cape: {keyframes: sway, duration: 2.3, alternate: true, angles: [-4, 4], shift: 0, drop: 0},
   head: {keyframes: look, duration: 5.2, alternate: false, angles: [-6, 6], shift: 2, drop: 1.5},
   tail: {keyframes: sway, duration: 1.9, alternate: true, angles: [-6, 6], shift: 0, drop: 0},
   wag: {keyframes: sway, duration: 0.32, alternate: true, angles: [-14, 14], shift: 0, drop: 0},

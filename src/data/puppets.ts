@@ -1,6 +1,6 @@
 import data from './puppets.json';
 
-export type PuppetRole = 'base' | 'body' | 'head' | 'tail' | 'wag' | 'legL' | 'legR' | 'armL' | 'armR';
+export type PuppetRole = 'base' | 'body' | 'cape' | 'head' | 'tail' | 'wag' | 'legL' | 'legR' | 'armL' | 'armR';
 
 export interface PuppetLayer {
   role: PuppetRole;

@@ -25,7 +25,7 @@ export const team: TeamMember[] = [
   {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},
   {key: 'ajskjuu', name: 'iSquu', rank: 'Helper', link: 'https://laby.net/@iSquu'},
   {key: 'mirayi', name: 'Mirayi_', rank: 'Helper', link: 'https://laby.net/@Mirayi_'},
-  {key: 'kolegadragan', name: 'kolegadragan', rank: 'Helper', link: 'https://github.com/VaclavKlima'},
+  {key: 'kolegadragan', name: 'KolegaDragan', rank: 'Helper', link: 'https://github.com/VaclavKlima'},
   {key: 'cocowolffy', name: 'CocoWolffy', rank: 'Helper', link: 'https://laby.net/@CocoWolffy'},
 ];
 
