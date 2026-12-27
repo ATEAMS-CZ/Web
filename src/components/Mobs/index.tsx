@@ -1,12 +1,14 @@
 import {Box, BoxProps, keyframes} from '@chakra-ui/react';
 import React from 'react';
-import {MobPlacement, mobs, MobScene} from '../../data/mobs';
+import {floors, MobPlacement, mobs, MobScene} from '../../data/mobs';
 import {PUPPET_GROUND, puppets} from '../../data/puppets';
 import {FigureTag} from '../FigureTag';
+import {GhastTears} from '../GhastTears';
 import {Puppet} from '../Puppet';
 import {Stage} from '../Stage';
 
 const BLAZE_FRAMES = 24;
+const FLOAT_OFFSET = 0.7;
 const FAN_PREFIX = 'fan-';
 const FLYING_MOBS = ['ghast', 'blaze'];
 
@@ -31,7 +33,12 @@ const spin = keyframes`
   }
 `;
 
-const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number}) => {
+interface MobProps extends MobPlacement {
+  scene: MobScene;
+  offset: number;
+}
+
+const Mob = ({name, x, y, scale, flip, scene, offset}: MobProps) => {
   const rig = puppets[name];
   const src = `/assets/mobs/${name}.webp`;
 
@@ -48,7 +55,7 @@ const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number})
       <Box
         height={'100%'}
         transformOrigin={'50% 100%'}
-        animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${offset * 0.7}s infinite alternate`}
+        animation={`${FLYING_MOBS.includes(name) ? float : breathe} 1.8s ease-in-out -${offset * FLOAT_OFFSET}s infinite alternate`}
       >
         {name === 'blaze' ? (
           <Box
@@ -59,6 +66,13 @@ const Mob = ({name, x, y, scale, flip, offset}: MobPlacement & {offset: number})
           />
         ) : (
           <Puppet src={src} rig={rig} height={'100%'} offset={offset} />
+        )}
+        {name === 'ghast' && (
+          <GhastTears
+            height={rig.height * scale}
+            fall={(floors[scene].find((floor) => floor >= y) ?? y) - y - PUPPET_GROUND * scale}
+            offset={offset * FLOAT_OFFSET}
+          />
         )}
       </Box>
       {name.startsWith(FAN_PREFIX) && (
@@ -79,6 +93,6 @@ interface MobsProps extends BoxProps {
 
 export const Mobs = ({scene, ...props}: MobsProps) => (
   <Box position={'absolute'} inset={0} pointerEvents={'none'} aria-hidden {...props}>
-    {mobs[scene].map((mob, index) => <Mob key={`${mob.name}-${mob.x}`} offset={index} {...mob} />)}
+    {mobs[scene].map((mob, index) => <Mob key={`${mob.name}-${mob.x}`} scene={scene} offset={index} {...mob} />)}
   </Box>
 );
