@@ -13,20 +13,20 @@ const IDLE_ENERGY = 0.5;
 const FRAME_WIDTH = 208;
 const FRAME_HEIGHT = 216;
 const FRAMES_PER_ROW = 30;
+const FRAME_COUNT = 60;
 const ROW_WIDTH = FRAME_WIDTH * FRAMES_PER_ROW;
 
+const getFramePosition = (frame: number) =>
+  `${-(frame % FRAMES_PER_ROW) * FRAME_WIDTH}px ${-Math.floor(frame / FRAMES_PER_ROW) * FRAME_HEIGHT}px`;
+
 const wave = keyframes`
-  0% {
-    background-position: 0 0;
-  }
-  50% {
-    background-position: -${ROW_WIDTH}px 0;
-  }
-  50.001% {
-    background-position: 0 -${FRAME_HEIGHT}px;
-  }
+  ${Array.from({length: FRAME_COUNT}, (_, frame) => `
+    ${frame / FRAME_COUNT * 100}% {
+      background-position: ${getFramePosition(frame)};
+    }
+  `).join('')}
   100% {
-    background-position: -${ROW_WIDTH}px -${FRAME_HEIGHT}px;
+    background-position: ${getFramePosition(FRAME_COUNT - 1)};
   }
 `;
 
@@ -77,7 +77,7 @@ export const Teammate = ({member, index, offset}: TeammateProps) => {
             pointerEvents={'none'}
             backgroundImage={`url(${assets}/wave.webp)`}
             backgroundSize={`${ROW_WIDTH}px ${FRAME_HEIGHT * 2}px`}
-            animation={`${wave} 2s steps(${FRAMES_PER_ROW}) infinite`}
+            animation={`${wave} 2s step-end infinite`}
             onAnimationIteration={finishLoop}
           />
         )}
