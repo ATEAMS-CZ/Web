@@ -4,8 +4,6 @@ import {ServerItem} from '../../data/servers';
 import {Glint} from '../Glint';
 
 const LOGO_SIZE = 'var(--logo-size)';
-const PLUS_SIZE = '33%';
-const PLUS_URL = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#fff" d="M3 0h2v3h3v2H5v3H3V5H0V3h3z"/></svg>')}`;
 
 interface ServerProps extends ServerItem {
   index: number;
@@ -13,7 +11,7 @@ interface ServerProps extends ServerItem {
 
 export const Server = ({index, name, url, logo}: ServerProps) => {
   const [isActive, setIsActive] = useState(false);
-  const image = logo ? `/assets/servers/${logo}/logo.webp` : PLUS_URL;
+  const image = `/assets/servers/${logo}/logo.webp`;
   const desktop = {column: index % 4, row: Math.floor(index / 4)};
   const mobile = {column: index % 2, row: Math.floor(index / 2)};
 
@@ -49,25 +47,15 @@ export const Server = ({index, name, url, logo}: ServerProps) => {
           alignItems={'center'}
           justifyContent={'center'}
         >
-          {!logo && (
-            <Flex
-              position={'absolute'}
-              boxSize={'78%'}
-              border={'4px dashed'}
-              borderColor={'whiteAlpha.600'}
-              background={'blackAlpha.400'}
-            />
-          )}
           <Image
             src={image}
             alt={''}
             loading={'lazy'}
-            position={'relative'}
-            boxSize={logo ? '100%' : PLUS_SIZE}
+            boxSize={'100%'}
             objectFit={'contain'}
-            filter={logo && 'drop-shadow(0 4px 0 rgba(0, 0, 0, .35))'}
+            filter={'drop-shadow(0 4px 0 rgba(0, 0, 0, .35))'}
           />
-          <Glint src={image} isActive={isActive} boxSize={logo ? '100%' : PLUS_SIZE} />
+          <Glint src={image} isActive={isActive} />
         </Flex>
         <Text
           position={'relative'}
