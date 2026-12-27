@@ -23,6 +23,7 @@ export const theme = extendTheme({
   },
   colors: {
     nether: {
+      200: '#cbbcbe',
       700: '#1a0709',
       800: '#100405',
     },
@@ -48,7 +49,10 @@ export const theme = extendTheme({
   },
   layerStyles: {
     netherrack: texture('netherrack'),
-    bedrock: texture('bedrock'),
+    bedrock: {
+      ...texture('bedrock'),
+      backgroundImage: 'linear-gradient(rgba(12, 6, 8, .66), rgba(12, 6, 8, .66)), url(/assets/textures/bedrock.webp)',
+    },
     animatedLava: {
       'imageRendering': 'pixelated',
       '@media (prefers-reduced-motion: reduce)': {display: 'none'},

@@ -1,4 +1,4 @@
-import {Box, Flex, Link, Text} from '@chakra-ui/react';
+import {Box, Flex, Image, Link, LinkProps, Text} from '@chakra-ui/react';
 import {faDiscord, faGithub} from '@fortawesome/free-brands-svg-icons';
 import {faEnvelope} from '@fortawesome/free-solid-svg-icons';
 import React from 'react';
@@ -20,6 +20,10 @@ const signs: FooterSignProps[] = [
   {label: 'GitHub', href: GITHUB_URL, icon: faGithub, carrier: 'ghast', left: 0, top: 205, tilt: 2},
   {label: 'E-mail', href: EMAIL_URL, icon: faEnvelope, carrier: 'piglin', left: 183.2, top: 116, tilt: 3},
 ];
+
+const CreditLink = (props: LinkProps) => (
+  <Link isExternal color={'white'} textDecoration={'underline'} textUnderlineOffset={'3px'} _hover={{color: 'rank.helper'}} {...props} />
+);
 
 export const Footer = () => (
   <Stage as={'footer'} isLazy layerStyle={'netherrack'} overflow={'hidden'}>
@@ -55,22 +59,34 @@ export const Footer = () => (
     <Flex
       layerStyle={'bedrock'}
       flexWrap={'wrap'}
-      justifyContent={'center'}
-      columnGap={6}
+      alignItems={'center'}
+      justifyContent={{base: 'center', xl: 'space-between'}}
+      columnGap={9}
+      rowGap={2}
       paddingX={'page'}
-      paddingY={3}
-      fontSize={'14px'}
+      paddingY={{base: 5, xl: '22px'}}
+      color={'nether.200'}
+      fontSize={'15px'}
       textAlign={'center'}
-      textShadow={'0 2px 0 #000'}
+      boxShadow={'inset 0 4px 0 #0a0506'}
     >
-      <Text>© ATEAMS 2020 - {new Date().getFullYear()}</Text>
-      <Text>Nejsme spojeni s Mojang AB</Text>
-      <Text>
-        Textury bloků a mobů: <Link href={TEXTURES_URL} isExternal textDecoration={'underline'}>Faithful 32x</Link> (<Link href={TEXTURES_LICENSE_URL} isExternal textDecoration={'underline'}>licence</Link>)
-      </Text>
-      <Text>
-        Web crafted by <Link href={MAINTAINER_URL} isExternal textDecoration={'underline'}>Vladimír Urík</Link>
-      </Text>
+      <Flex flexWrap={'wrap'} alignItems={'center'} justifyContent={'center'} columnGap={6} rowGap={2}>
+        <Flex alignItems={'center'} columnGap={'14px'}>
+          <Image src={'/assets/img/mark.webp'} alt={''} width={'31px'} height={'32px'} />
+          <Text color={'white'} fontFamily={'heading'} fontWeight={800} fontSize={'20px'} lineHeight={1}>
+            © ATEAMS 2020 - {new Date().getFullYear()}
+          </Text>
+        </Flex>
+        <Text>Nejsme spojeni s Mojang AB</Text>
+      </Flex>
+      <Flex flexWrap={'wrap'} justifyContent={'center'} columnGap={9} rowGap={2}>
+        <Text>
+          Textury <CreditLink href={TEXTURES_URL}>Faithful 32x</CreditLink> (<CreditLink href={TEXTURES_LICENSE_URL}>licence</CreditLink>)
+        </Text>
+        <Text>
+          Web crafted by <CreditLink href={MAINTAINER_URL}>Vladimír Urík</CreditLink>
+        </Text>
+      </Flex>
     </Flex>
   </Stage>
 );
