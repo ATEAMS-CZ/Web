@@ -1,6 +1,6 @@
 import {MAINTAINER_URL} from '../constants/links';
 
-export type Rank = 'Manager' | 'Web Master' | 'Developer' | 'Helper';
+export type Rank = 'Manager' | 'Developer' | 'Helper';
 
 export interface TeamMember {
   key: string;
@@ -12,14 +12,13 @@ export interface TeamMember {
 
 export const rankColors: Record<Rank, string> = {
   'Manager': 'rank.manager',
-  'Web Master': 'rank.webMaster',
   'Developer': 'rank.developer',
   'Helper': 'rank.helper',
 };
 
 export const team: TeamMember[] = [
   {key: 'fjuro', name: 'Fjuro', rank: 'Manager'},
-  {key: 'gggedr', name: 'GGGEDR', rank: 'Web Master', link: MAINTAINER_URL, hasDog: true},
+  {key: 'gggedr', name: 'GGGEDR', rank: 'Developer', link: MAINTAINER_URL, hasDog: true},
   {key: 'zortik', name: 'ZorTik', rank: 'Developer', link: 'https://laby.net/@ZorTik'},
   {key: 'cybooo', name: 'cybooo', rank: 'Developer', link: 'https://cybo.dev/'},
   {key: 'onlyari', name: '_OnlyAri_', rank: 'Helper', link: 'https://laby.net/@_OnlyAri_'},

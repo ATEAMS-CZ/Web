@@ -36,7 +36,6 @@ export const theme = extendTheme({
     },
     rank: {
       manager: '#ff9aa0',
-      webMaster: '#ff9fd2',
       developer: '#c9b8ff',
       helper: '#ffd257',
     },

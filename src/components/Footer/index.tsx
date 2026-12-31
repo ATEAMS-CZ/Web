@@ -84,7 +84,7 @@ export const Footer = () => (
           Textury <CreditLink href={TEXTURES_URL}>Faithful 32x</CreditLink> (<CreditLink href={TEXTURES_LICENSE_URL}>licence</CreditLink>)
         </Text>
         <Text>
-          Web crafted by <CreditLink href={MAINTAINER_URL}>Vladimír Urík</CreditLink>
+          Web crafted by <CreditLink href={MAINTAINER_URL}>Vladimír Urík (GGGEDR)</CreditLink>
         </Text>
       </Flex>
     </Flex>
