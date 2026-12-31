@@ -1,9 +1,0 @@
-{
-  "name": "ateams-2027",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./build",
-    "not_found_handling": "404-page"
-  },
-  "previews": {}
-}
